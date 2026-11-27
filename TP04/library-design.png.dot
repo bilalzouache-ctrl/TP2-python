@@ -1,0 +1,10 @@
+digraph G { graph [rankdir=LR, bgcolor="white", nodesep=.4, ranksep=.6]; node [shape=record, fontname="Arial", fontsize=9]; edge [fontname="Arial", fontsize=8, dir=both, arrowhead=none, arrowtail=none];
+Member [label="{Member (abstract)|- memberNumber : String\l- name : String\l- email : String\l- loans : List<Loan>\l- reservations : List<Reservation>\l|+ maxLoans() : int\l+ canBorrow() : boolean\l+ borrow(Copy, LocalDate) : Loan\l+ reserve(Book, LocalDate) : Reservation\l}"];
+Student [label="{StudentMember|- level : String\l|+ maxLoans() : int\l}"]; Teacher [label="{TeacherMember|- department : String\l|+ maxLoans() : int\l}"];
+Loan [label="{Loan|- loanDate : LocalDate\l- dueDate : LocalDate\l- returnDate : LocalDate\l|+ close(LocalDate) : void\l+ isLate(LocalDate) : boolean\l}"];
+Copy [label="{Copy|- inventoryNumber : String\l- status : CopyStatus\l- loans : List<Loan>\l|+ isAvailable() : boolean\l+ getCurrentLoan() : Loan\l+ markLost() : void\l}"];
+Book [label="{Book|- isbn : String\l- title : String\l- year : int\l- authors : List<Author>\l- copies : List<Copy>\l- reservations : List<Reservation>\l|+ addAuthor(Author) : void\l+ firstReservation() : Reservation\l+ availableCopies() : int\l}"];
+Author [label="{Author|- name : String\l- books : List<Book>\l}"]; Reservation [label="{Reservation|- date : LocalDate\l}"];
+Member -> Student [arrowhead=empty, dir=back]; Member -> Teacher [arrowhead=empty, dir=back];
+Member -> Loan [label="loans 0..*"]; Loan -> Copy [label="copy 1"]; Book -> Copy [label="copies 0..*"]; Member -> Reservation [label="reservations 0..*"]; Reservation -> Book [label="book 1"]; Book -> Author [label="authors 1..*"];
+}
